@@ -1,27 +1,20 @@
 # AGENTS.md
 
-This repository is the **HOME** pack for whole-site webpage standardization
-(`wellmanifest/webpage`).
+<!-- wellmanifest:source-links:v1 -->
+## Managed standard sources
 
-HOME vs ADOPT: `HOME wellmanifest`, `shape domain_pack`. Product sites
-(e.g. `subactor/www-sub-actor`) **ADOPT** this pack. They must not invent a
-second site-UX SSOT.
+- Repository: `wellmanifest/webpage`
+- Local adoption manifest: [.governance/manifest.json](.governance/manifest.json)
+- Host contract: [.governance/agent-hosts.json](.governance/agent-hosts.json)
 
-This pack **composes** other HOME packs; it does not copy their contracts:
+<!-- end wellmanifest:source-links:v1 -->
 
-| Concern | HOME pack |
-| --- | --- |
-| Page kind, landmarks, visual budgets | `wellmanifest/gui` |
-| Process / inspect / receipt | `wellmanifest/poa` |
-| Inert policy (no secrets in URL, propose-only) | `wellmanifest/policy-dsl` |
-| Single-exporter composition | `wellmanifest/modularity` |
-| Evidence events | `wellmanifest/logs` |
-| Allowed color/font tokens | `wellmanifest/brand` |
-| LLM route (kind, budgets, hints) | `subactor/subllm` `platform/site-audit` |
+This repository follows the `wellmanifest/new-project` policy-as-code standard.
+Fail-closed. Do not write code until this contract is followed.
 
-Closed vocabulary: `HOME` wellmanifest|subactor|semcod;
-`SHAPE` domain_pack|runtime_service|both; `ADOPT` wellmanifest/webpage.
-
-Propose-only: documents and reports are evidence. They do not grant mutation,
-merge, or production apply. `shape=runtime_service` must not use
-`home=wellmanifest`.
+1. Read `AGENTS.md` and `.governance/manifest.json`.
+2. Allocate tickets only through `./project/new-ticket.sh`. Never commit on `main` or a dirty primary checkout.
+3. Work in a canonical worktree v5 (`.worktrees/ticket-NNN--slug`).
+4. Stay inside that ticket's `intent.json` `allowedPaths`.
+5. Put every final result in the owning repository through its ticket: reports and analyses under `docs/` per `wellmanifest/docs`, error runbooks under `errors/` per `wellmanifest/logs`, and runtime leases under `.subactor/leases/`. Never leave outputs or state only in `~/.local/state`, `/tmp`, or scratchpads.
+6. Run `./project/governance-check.sh` before claiming done.
