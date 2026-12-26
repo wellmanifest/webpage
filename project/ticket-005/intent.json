@@ -1,0 +1,72 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-005",
+  "summary": "Add docs/README.md index for wellmanifest/webpage",
+  "workstream": "integration",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-005/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/README.md"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "e6cb29dabc78a8408f14a5050ad2e3e4618b5c9f",
+    "targetBranch": "main",
+    "outcome": "Add docs/README.md indexing all docs/*.md files and errors/README.md to satisfy wellmanifest/docs (clearing GOV-DOCS-INDEX-MISSING).",
+    "nonGoals": [
+      "Do not modify existing docs/, scripts/, standard/, or dsl-manifest.json."
+    ],
+    "complexity": "XS",
+    "estimatedMinutes": 10,
+    "budgets": {
+      "maxImplementationFiles": 1,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Create docs/README.md indexing existing documentation files and errors/README.md.",
+      "components": [
+        {
+          "name": "docs-index",
+          "paths": [
+            "docs/README.md"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "wellman check",
+          "./project/governance-check.sh --base origin/main --no-cache"
+        ],
+        "evidence": "GOV-DOCS-INDEX-MISSING is cleared and governance-check exits 0."
+      }
+    ]
+  }
+}
