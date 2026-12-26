@@ -1,21 +1,177 @@
 {
-  "id": "wellmanifest/webpage",
-  "version": "0.2.0",
-  "title": "Whole-site webpage DSL",
-  "status": "canonical",
-  "standardOwner": "wellmanifest",
-  "placement": {
-    "home": "wellmanifest",
-    "shape": "domain_pack",
-    "adopt": "wellmanifest/webpage"
+  "$schema": "https://raw.githubusercontent.com/wellmanifest/dsl/c9b44856168e80a0738342d0551c0f2ff64012c2/schemas/dsl-manifest.schema.json",
+  "schema": "wellmanifest.dsl/manifest/v1",
+  "id": "wellmanifest.webpage",
+  "name": "Whole-site webpage DSL",
+  "version": "0.2.15",
+  "status": "stable",
+  "purpose": "Whole-site webpage audit, navigation, SEO, UX, and consistency DSL standard adopting wellmanifest/gui, wellmanifest/poa, wellmanifest/policy-dsl, wellmanifest/modularity, wellmanifest/logs, wellmanifest/brand, and subactor/subllm.",
+  "domain": "webpage-site-audit",
+  "owners": [
+    {
+      "kind": "repository",
+      "id": "github:wellmanifest/webpage",
+      "responsibilities": [
+        "semantics",
+        "validation",
+        "compatibility",
+        "security"
+      ]
+    }
+  ],
+  "source": {
+    "repository": "https://github.com/wellmanifest/webpage",
+    "path": "standard/webpage.standard.v1.json",
+    "declaredVersion": "1",
+    "canonical": "json-ast",
+    "mediaType": "application/json",
+    "selectors": []
   },
-  "adopt": [
-    "wellmanifest/gui",
-    "wellmanifest/poa",
-    "wellmanifest/policy-dsl",
-    "wellmanifest/modularity",
-    "wellmanifest/logs",
-    "wellmanifest/brand",
-    "subactor/subllm"
-  ]
+  "ownedPaths": [
+    "dsl-manifest.json",
+    "standard/**",
+    "schemas/**",
+    "examples/**",
+    "scripts/**",
+    "docs/**",
+    "tests/**",
+    "README.md"
+  ],
+  "artifacts": [
+    {
+      "path": "standard/webpage.standard.v1.json",
+      "role": "normative-source",
+      "digest": "sha256:0c8afa259c9fee7ca725c9eacf91a921f0f1277f4afe36f94a6791757fbb495e"
+    },
+    {
+      "path": "schemas/webpage-site-audit.schema.json",
+      "role": "schema",
+      "digest": "sha256:61363b461ba2d2afcc2dd6a123c14a27c88ab6b33982ccc9ce05c464f352ce8e"
+    },
+    {
+      "path": "schemas/webpage-llm-judgment.schema.json",
+      "role": "schema",
+      "digest": "sha256:31864fc8d94786b2ad636496d30398a5dddd6e357b2783ed1d654366649d05d2"
+    },
+    {
+      "path": "examples/subactor-8781/site-audit.json",
+      "role": "example",
+      "digest": "sha256:f0b6b3aaa2b5b3d30c832ddb07e4fe06187decc8b305c14dd483c3c044dae10e"
+    },
+    {
+      "path": "examples/fixtures/llm-judgment.v1.json",
+      "role": "example",
+      "digest": "sha256:e66394a2574148ea5112d482f60be2d65c7ad6c70b4416f22f6ef57c167dfa9f"
+    }
+  ],
+  "namespaces": [
+    {
+      "prefix": "wellmanifest.webpage",
+      "uri": "https://wellmanifest.com/webpage"
+    }
+  ],
+  "projections": [
+    {
+      "name": "json",
+      "mediaType": "application/json",
+      "direction": "bidirectional",
+      "lossless": true
+    }
+  ],
+  "lifecycle": {
+    "stability": "stable",
+    "compatibility": "semver",
+    "breaking": "major",
+    "additive": "minor",
+    "fix": "patch"
+  },
+  "semantics": {
+    "effectModel": "propose-only",
+    "unknownPolicy": "reject",
+    "authoritySchema": null
+  },
+  "llm": {
+    "mode": "none",
+    "requestSchemas": [],
+    "responseSchemas": [],
+    "naturalLanguage": "forbidden",
+    "sourceSchema": null,
+    "decisionProtocol": "none",
+    "modelAuthority": "none",
+    "strict": true
+  },
+  "documentation": {
+    "vocabularyKind": "documents",
+    "commandRoot": "docs",
+    "errorRoot": "docs/ERROR",
+    "criticalRoot": "docs/CRITICAL",
+    "commands": [],
+    "errorCodes": [],
+    "criticalCodes": []
+  },
+  "findingPolicy": {
+    "schema": "wellmanifest.dsl/findings/v1",
+    "requiredProducers": [
+      "wellmanifest.webpage.validate"
+    ],
+    "securityProducers": [
+      "wellmanifest.webpage.validate"
+    ],
+    "blockingSeverities": [
+      "critical"
+    ],
+    "requireEvaluable": true,
+    "blockUnresolvedSecurity": true
+  },
+  "publicationPolicy": {
+    "declaredTier": "review",
+    "deterministic": true,
+    "independentReview": true,
+    "externalAuthority": false,
+    "runtimeIsolation": false
+  },
+  "conformance": {
+    "levels": [
+      "manifest",
+      "contract"
+    ],
+    "commands": [
+      "./scripts/validate.sh"
+    ],
+    "validExamples": [
+      "examples/subactor-8781/site-audit.json"
+    ],
+    "invalidExamples": []
+  },
+  "mappings": [
+    {
+      "standard": "wellmanifest/dsl",
+      "version": "0.1.0-dev",
+      "relation": "implements",
+      "uri": "https://github.com/wellmanifest/dsl"
+    },
+    {
+      "standard": "wellmanifest/gui",
+      "version": "1.6.0",
+      "relation": "compatible-with",
+      "uri": "https://github.com/wellmanifest/gui"
+    }
+  ],
+  "standardsLock": {
+    "schema": "wellmanifest.standards-lock/v1",
+    "entries": [
+      {
+        "standard": "wellmanifest.dsl",
+        "version": "0.1.0-dev",
+        "repository": "https://github.com/wellmanifest/dsl",
+        "revision": "c9b44856168e80a0738342d0551c0f2ff64012c2",
+        "contracts": [
+          {
+            "ref": "https://wellmanifest.com/schemas/dsl-manifest/v1",
+            "digest": "sha256:e64b59c27c6ae20b7a889b03a33eddaab80c29d93492ac838bd6e06e6a74cf15"
+          }
+        ]
+      }
+    ]
+  }
 }
