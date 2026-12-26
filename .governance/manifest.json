@@ -125,7 +125,14 @@
           "events/**",
           "error/**",
           "models/**",
-          "proto/**"
+          "proto/**",
+          "dsl-manifest.json",
+          "standard/**",
+          "schemas/**",
+          "examples/**",
+          "scripts/audit_site.py",
+          "scripts/subllm_judge.py",
+          "scripts/validate.sh"
         ]
       },
       "interfaces": {
