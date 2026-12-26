@@ -1,0 +1,72 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-004",
+  "summary": "Add errors/README.md catalog for wellmanifest/webpage",
+  "workstream": "governance",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-004/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "errors/README.md"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "e6cb29dabc78a8408f14a5050ad2e3e4618b5c9f",
+    "targetBranch": "main",
+    "outcome": "Add errors/README.md indexing all 16 WEB-* finding codes from standard/webpage.standard.v1.json, scripts/audit_site.py, and scripts/subllm_judge.py to satisfy wellmanifest/logs (clearing GOV-LOGS-MISSING).",
+    "nonGoals": [
+      "Do not modify scripts/, standard/, schemas/, or dsl-manifest.json."
+    ],
+    "complexity": "XS",
+    "estimatedMinutes": 10,
+    "budgets": {
+      "maxImplementationFiles": 1,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Create errors/README.md as a consumer-facing catalog indexing existing WEB-* codes without changing runtime or standard contracts.",
+      "components": [
+        {
+          "name": "error-catalog",
+          "paths": [
+            "errors/README.md"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "wellman check",
+          "./project/governance-check.sh --base origin/main --no-cache"
+        ],
+        "evidence": "GOV-LOGS-MISSING is cleared and governance-check exits 0."
+      }
+    ]
+  }
+}
