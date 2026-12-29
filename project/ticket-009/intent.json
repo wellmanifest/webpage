@@ -1,0 +1,88 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-009",
+  "summary": "Adopt generated webpage README after ticket-008 sources (PLF-26116)",
+  "workstream": "governance",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-009/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "README.md"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [
+    "ticket-008"
+  ],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "244ceb89ca6337b20f8a5e1a308a817ea2e4b101",
+    "targetBranch": "main",
+    "outcome": "Render the root README from reviewed ticket-008 inputs.",
+    "nonGoals": [
+      "Manual README edits, executing Markdown, direct publication, releases or deployment."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 1,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Use the reviewed public package and a byte-for-byte drift check.",
+      "components": [
+        {
+          "name": "documentation",
+          "paths": [
+            "README.md"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Restore the approved original README before reverting the source migration."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "wellman check",
+          "./project/governance-check.sh"
+        ],
+        "evidence": "Observe accepted ticket-008 and confirm digest pins."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "git diff --check"
+        ],
+        "evidence": "Compare two renders and confirm only README changes."
+      },
+      {
+        "criterion": "AC-03",
+        "commands": [
+          "wellman check"
+        ],
+        "evidence": "Check the public GFM rendering and references."
+      }
+    ]
+  }
+}
