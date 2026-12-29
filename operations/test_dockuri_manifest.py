@@ -79,6 +79,32 @@ class WebpageDockuriManifestTests(unittest.TestCase):
             self.assertTrue(set(op["effects"]).issubset({"pure", "read"}))
             self.assertEqual(op["inputSchema"]["type"], "object")
             self.assertIs(op["inputSchema"]["additionalProperties"], False)
+            self._assert_closed_schema(op["outputSchema"], op["id"])
+
+    def _assert_closed_schema(self, schema: dict, ctx: str) -> None:
+        self.assertIsInstance(schema, dict, ctx)
+        if "anyOf" in schema:
+            self.assertTrue(schema["anyOf"], ctx)
+            for branch in schema["anyOf"]:
+                self._assert_closed_schema(branch, ctx)
+            return
+        stype = schema.get("type")
+        if stype == "object":
+            ap = schema.get("additionalProperties")
+            if ap is False:
+                props = schema.get("properties")
+                self.assertIsInstance(props, dict, ctx)
+                for key, sub in props.items():
+                    self._assert_closed_schema(sub, f"{ctx}.{key}")
+            else:
+                self.assertIsInstance(ap, dict, ctx)
+                self.assertIn("type", ap, ctx)
+        elif stype == "array":
+            items = schema.get("items")
+            self.assertIsInstance(items, dict, ctx)
+            self._assert_closed_schema(items, f"{ctx}[]")
+        else:
+            self.assertIn("type", schema, ctx)
 
     def test_all_four_runtime_refs_resolve_match_signatures_and_invoke(self) -> None:
         original_path = list(sys.path)
@@ -117,6 +143,32 @@ class WebpageDockuriManifestTests(unittest.TestCase):
             parsed = resolved["webpage_parse_judgment"](fixture)
             self.assertIsInstance(parsed, dict)
             self.assertEqual(parsed["schema"], "wellmanifest.webpage/llm-judgment/v1")
+            self.assertTrue(
+                {"schema", "pages", "siteFindings", "hints"}.issubset(parsed.keys())
+            )
+            self.assertTrue(
+                set(parsed.keys()).issubset(
+                    {"schema", "pages", "siteFindings", "hints", "proposedSitemapPaths"}
+                )
+            )
+            for page in parsed["pages"]:
+                self.assertTrue(
+                    {"url", "kind", "intentKind", "findings"}.issubset(page.keys())
+                )
+                self.assertTrue(
+                    set(page.keys()).issubset(
+                        {"url", "kind", "intentKind", "findings", "budgets", "family", "summary"}
+                    )
+                )
+                for finding in page["findings"]:
+                    self.assertTrue(
+                        {"code", "severity", "lens", "message"}.issubset(finding.keys())
+                    )
+                    self.assertTrue(
+                        set(finding.keys()).issubset(
+                            {"code", "severity", "lens", "message", "url"}
+                        )
+                    )
         finally:
             sys.path[:] = original_path
 
