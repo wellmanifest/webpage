@@ -1,0 +1,90 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-008",
+  "summary": "Prepare public README sources and static governance assets for Registry (PLF-26116)",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-008/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/README.dsl",
+    "docs/README.template.md",
+    "docs/assets/**"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "7616ae9f82b43b8992f2409eee92a7715e2985d4",
+    "targetBranch": "main",
+    "outcome": "Render a faithful public README from existing evidence, contract and sources.",
+    "nonGoals": [
+      "Do not execute the audit, change runtime contracts or publish documentation."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 45,
+    "budgets": {
+      "maxImplementationFiles": 5,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Keep static assets and reviewed template beside the project description. Use the existing Registry and project-ssot contracts.",
+      "components": [
+        {
+          "name": "documentation",
+          "paths": [
+            "docs/README.dsl",
+            "docs/README.template.md",
+            "docs/assets/**"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the source change after reverting its dependent README projection."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "wellman check",
+          "./project/governance-check.sh"
+        ],
+        "evidence": "Validate project-ssot and review the exact digest of the description."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "git diff --check"
+        ],
+        "evidence": "Check the original section bytes and shared digest against the reviewed package."
+      },
+      {
+        "criterion": "AC-03",
+        "commands": [
+          "wellman check"
+        ],
+        "evidence": "Verify local anchors and compare two renders."
+      }
+    ]
+  }
+}
