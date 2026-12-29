@@ -13,7 +13,11 @@ r6.57. Prepare sources of a read-only documentation projection. Preserve
 all original README sections including credential prerequisites and legal
 references. Do not edit the legacy index, runtime, original DSL or root
 README in this scope. Root adoption follows the separate governance gate.
-No import, network audit, execution of snippets, publication or deployment.
+No import, network audit, execution of snippets or deployment.
+
+On 2026-12-29 the owner authorized this change for protected review and
+merge into `main`. The independent Validator must approve the exact head.
+The request excludes releases and deployment.
 
 ## Acceptance criteria
 
