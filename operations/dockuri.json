@@ -1,0 +1,87 @@
+{
+  "schema": "wellmanifest.dockuri/manifest/v1",
+  "app": "wellmanifest-webpage",
+  "repository": "https://github.com/wellmanifest/webpage",
+  "authority": "catalog_only_no_execution_grant",
+  "grants_execution_authority": false,
+  "operations": [
+    {
+      "id": "webpage_standard_finding_codes",
+      "name": "webpage_standard_finding_codes",
+      "uri": "proc://wellmanifest-webpage/findings/codes/v1",
+      "desc": "Return the set of standard webpage audit finding codes.",
+      "effects": ["read"],
+      "runtimeRef": "scripts/subllm_judge.py:standard_finding_codes",
+      "tags": ["webpage", "findings", "read"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {}
+      },
+      "outputSchema": {
+        "type": "array"
+      }
+    },
+    {
+      "id": "webpage_normalize_kind",
+      "name": "webpage_normalize_kind",
+      "uri": "proc://wellmanifest-webpage/judgment/normalize-kind/v1",
+      "desc": "Normalize a webpage kind string to its canonical vocabulary value.",
+      "effects": ["pure"],
+      "runtimeRef": "scripts/subllm_judge.py:normalize_kind",
+      "tags": ["webpage", "judgment", "pure"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["value"],
+        "properties": {
+          "value": {"type": "string"}
+        }
+      },
+      "outputSchema": {
+        "type": "string"
+      }
+    },
+    {
+      "id": "webpage_normalize_severity",
+      "name": "webpage_normalize_severity",
+      "uri": "proc://wellmanifest-webpage/judgment/normalize-severity/v1",
+      "desc": "Normalize a finding severity string to its canonical level.",
+      "effects": ["pure"],
+      "runtimeRef": "scripts/subllm_judge.py:normalize_severity",
+      "tags": ["webpage", "judgment", "pure"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["value"],
+        "properties": {
+          "value": {"type": "string"}
+        }
+      },
+      "outputSchema": {
+        "type": "string"
+      }
+    },
+    {
+      "id": "webpage_parse_judgment",
+      "name": "webpage_parse_judgment",
+      "uri": "proc://wellmanifest-webpage/judgment/parse/v1",
+      "desc": "Parse and validate a wellmanifest.webpage/llm-judgment/v1 JSON payload.",
+      "effects": ["pure"],
+      "runtimeRef": "scripts/subllm_judge.py:parse_judgment",
+      "tags": ["webpage", "judgment", "parse"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["text"],
+        "properties": {
+          "text": {"type": "string"}
+        }
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    }
+  ]
+}
