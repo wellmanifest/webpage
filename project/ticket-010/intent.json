@@ -1,0 +1,76 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-010",
+  "summary": "Add read-only DockURI manifest and live conformance tests",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-010/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "operations/dockuri.json",
+    "operations/test_dockuri_manifest.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "7616ae9f82b43b8992f2409eee92a7715e2985d4",
+    "targetBranch": "main",
+    "outcome": "Add closed read-only DockURI manifest (operations/dockuri.json) declaring 4 webpage_* pure/read operations with grants_execution_authority=false and live signature/invocation conformance tests.",
+    "nonGoals": [
+      "Do not modify existing scripts/ or schemas",
+      "No runtime dependency additions"
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 10,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Expose existing offline pure/read functions from scripts/ via wellmanifest.dockuri/manifest/v1 catalog metadata without granting execution authority.",
+      "components": [
+        {
+          "name": "webpage-dockuri-manifest",
+          "paths": [
+            "operations/dockuri.json",
+            "operations/test_dockuri_manifest.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the ticket branch commit or close the pull request before merge."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "ruff check operations/test_dockuri_manifest.py",
+          "python3 -B -m pytest -q tests/test_subllm_judge.py",
+          "python3 -B -m unittest discover -s operations -p 'test_*.py' -v"
+        ],
+        "evidence": "project/ticket-010/README.md"
+      }
+    ]
+  }
+}
