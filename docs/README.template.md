@@ -1,3 +1,4 @@
+<!-- artifact-id: webpage -->
 # wellmanifest/webpage
 
 Version ![Version](artifact://webpage/readme.dsl#/version) · [Site audit schema](artifact://webpage/site-audit.json) · [Documentation](docs/README.md)
@@ -11,6 +12,7 @@ ADOPT this pack. This pack ADOPTs `gui`, `poa`, `policy-dsl`, `modularity`,
 
 <!-- TOC -->
 
+<!-- artifact-id: features -->
 ## What it adds
 
 - Closed **lenses** (kind, visual, structure, navigation, a11y, seo,
@@ -19,11 +21,13 @@ ADOPT this pack. This pack ADOPTs `gui`, `poa`, `policy-dsl`, `modularity`,
 - Human markdown + LLM prompt generated from the same DSL.
 - Evidence JSONL for `wellmanifest/logs`.
 
+<!-- artifact-id: quick-start -->
 ## Quick start
 
 Needs `subactor/subllm` on `PYTHONPATH` (or `pip install -e` that repo) and a
 workspace credential in `subllm/.env`. Route: `platform/site-audit`.
 
+<!-- artifact-id: quick-start-example -->
 ```bash
 ./project.sh check
 PYTHONPATH="${SUBLLM_SRC:-../subllm/src}" \
@@ -36,6 +40,7 @@ That directory is named for the default local port; checked-in captures may
 be from another origin (e.g. `:8789`). Re-run the auditor against the
 process you actually have.
 
+<!-- artifact-id: sitemap -->
 ## Sitemap
 
 `WEB-SITEMAP-001` / `WEB-ROBOTS-001` follow live HTTP status. One checkout
@@ -43,10 +48,12 @@ of the same site can return 200 while another returns 404. Verify the running
 site independently of the folder name. Runtime apply lives in the product repo
 (`public-seo.php` on ticket-167, or `examples/adopt/`).
 
+<!-- artifact-id: severity -->
 ![Severity](artifact://webpage/reader.md#severity)
 
 [Read the complete guide](artifact://webpage/reader.md) for the order of checks.
 
+<!-- artifact-id: governance -->
 ## Governance
 
 [![Policy check](artifact://icons/policy.svg) Public project description](artifact://webpage/readme.dsl)
@@ -55,6 +62,7 @@ site independently of the folder name. Runtime apply lives in the product repo
 
 ![Documentation dependencies](artifact://diagrams/governance.svg)
 
+<!-- artifact-id: license -->
 ## License
 
 [Apache License 2.0](LICENSE)
